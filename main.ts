@@ -12,7 +12,11 @@ const entry: string =
 // - "it was never a competition, whatever it thinks" is the given-up voice perfectly: gracious on the surface, bitter underneath, conceding while keeping score.
 // - No watering-schedule complaint or windowsill stock line; the joke is specific (brown leaf, smug succulent) and lands without explanation.
 // - Two short sentences keep it one spoken line — a last will delivered to whoever is still listening.
+// Revision after a read-aloud pass: the surrender-then-rivalry turn
+// reads cleanest unpadded, so a guard now rejects leading/trailing
+// whitespace and the submitted text stays byte-for-byte the line.
 const cap = 160;
+if (entry !== entry.trim()) throw new Error('Entry must not be padded');
 for (const cue of ['made peace', 'brown leaf', 'succulent next door', 'never a competition']) {
   if (!entry.includes(cue)) throw new Error(`Missing ${cue}`);
 }
